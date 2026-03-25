@@ -79,19 +79,114 @@
         const { useState, useEffect, useRef } = React;
 
         const MOVEMENTS_INFO = {
-            SAGE: { title: "逍遥观照派", core: "追求精神的绝对自由，主张物我两忘，在山水或日常中消解小我。", people: "李白、王维、陶渊明、白居易", books: "《庄子》、《维摩诘经》", criticism: "有时会被指责为避世逃避，缺乏面对残酷现实的介入感。", connection: "你偏向于在混乱的世界中建立一个真空的宁静地带。" },
-            HERO: { title: "持灯责任派", core: "承担时代的重量，在苦难中坚守正义与悲悯，视文学为时代的见证。", people: "杜甫、元好问、艾青、闻一多", books: "《杜工部集》、《正气歌》", criticism: "沉重的责任感可能压抑个体的鲜活欲望，让生活显得过于严峻。", connection: "你无法闭上眼睛无视他人的痛，正义感是你的第一本能。" },
-            IDEALIST: { title: "求索殉道派", core: "理想主义的极致追求者，坚信美与真理在远方，哪怕粉身碎骨也要奔赴。", people: "屈原、海子、舒婷、徐志摩", books: "《楚辞》、《海子的诗》", criticism: "极端的纯粹可能通向虚无的深渊，导致在琐碎日常中感到剧烈的痛苦。", connection: "你对至美的渴望近乎一种灵魂的自燃。" },
-            WANDERER: { title: "孤岛细腻派", core: "审视个人幽微的情感，在孤独中剥蚀美感，与世界保持优雅而清醒的疏离。", people: "李清照、李商隐、柳永、戴望舒", books: "《漱玉词》、《李商隐诗集》", criticism: "过度的抽离感可能导致行动力的缺失，陷入自伤自怜的情绪闭环。", connection: "你是一座精密的孤岛，敏感是你最锐利的触角。" },
-            REBEL: { title: "狂放斗志派", core: "对抗命运的规训，在破碎与幻灭中重建生命的主体性，以豪迈消解荒诞。", people: "苏轼、辛弃疾、李煜、北岛", books: "《东坡乐府》、《稼轩词》", criticism: "狂傲的外壳下有时藏着深沉的怀疑，容易在对抗中耗尽心力。", connection: "你的人生是一场反向的突围，在绝望处开出最灿烂的花。" }
+            SAGE: { 
+                title: "逍遥观照派 / THE TRANSCENDENT", 
+                core: "这一流派主张“无用之用”与“物我合一”。在现代生活的剧烈震荡中，他们并不试图通过改变外部世界来获得安宁，而是通过向内坍缩，在精神世界建立起一套自洽的逻辑体系。对他们而言，最高的自由是不被定义的自由。", 
+                people: "李白、王维、陶渊明、白居易", 
+                books: "《庄子·内篇》、《维摩诘经》、《瓦尔登湖》", 
+                criticism: "容易在宏大的历史责任面前显得失语，被视作社会协作中的“逃逸者”。其超然的姿态有时会被解读为对集体苦难的某种冷漠。", 
+                connection: "你倾向于在混乱中寻找那个不需要观众的、绝对宁静的坐标点。" 
+            },
+            HERO: { 
+                title: "持灯责任派 / THE WITNESS", 
+                core: "这是人类良知的守门人。他们坚信文字应当具备“史”的功能，即见证与背负。在面对社会的不公与时代的阵痛时，该派别的人会将这种外部的压强转化为内部的创造动力。他们的人格往往与土地和众生深深绑定。", 
+                people: "杜甫、元好问、艾青、闻一多", 
+                books: "《杜工部集》、《正气歌》、《平凡的世界》", 
+                criticism: "由于对道义的极端忠诚，往往活得异常沉重，可能因过度背负他人的苦难而忽略了作为个体的、轻盈的生命体验。", 
+                connection: "你无法闭上眼假装一切太平，你的善良是你最沉重的、也最高贵的勋章。" 
+            },
+            IDEALIST: { 
+                title: "求索殉道派 / THE SEEKER", 
+                core: "理想主义的殉道者。他们对“美”和“真理”有着近乎生理性的洁癖。在他们眼中，现实世界往往是祛魅的、粗糙的，因此他们终其一生都在试图构筑一个充满神性的“香草美人”世界，并愿意为此燃尽自我。", 
+                people: "屈原、海子、舒婷、徐志摩", 
+                books: "《楚辞》、《海子的诗》、《月亮与六便士》", 
+                criticism: "这种极致的纯粹往往导致在日常琐事面前的脆弱。一旦理想与现实的裂缝无法缝合，极易坠入自毁的虚无主义深渊。", 
+                connection: "你对至美的渴望是你灵魂的燃料，你拒绝接受一个平庸且不再有光的世界。" 
+            },
+            WANDERER: { 
+                title: "孤岛细腻派 / THE INDIVIDUALIST", 
+                core: "感官隔离的剥蚀者。他们是精密的记录者，擅长在极小的切片——如一阵微风、一场秋雨中，观察宇宙命运的缩影。他们通过这种微观的审美，建立起一道防御平庸生活的防线。这是一种基于敏感之上的尊严。", 
+                people: "李清照、李商隐、柳永、戴望舒", 
+                books: "《漱玉词》、《李商隐诗集》、《不安之书》", 
+                criticism: "容易陷入私密情绪的无限循环，由于过度的自我审视而导致社交能量的枯竭，有时显得与真实世界隔着一层薄雾。", 
+                connection: "你是一座精密的孤岛，在这个喧嚣的世界里，你用孤独守护着某种不为人知的纯粹。" 
+            },
+            REBEL: { 
+                title: "狂放斗志派 / THE REBEL", 
+                core: "对抗命运规训的主体。他们经历过深刻的幻灭或毁灭，但并不屈服。该流派的核心是以“豪迈”消解“荒诞”。通过重塑自我的话语体系，他们在废墟上建立起一座名为“豁达”的丰碑。", 
+                people: "苏轼、辛弃疾、李煜、北岛", 
+                books: "《东坡乐府》、《稼轩长短句》、《西绪福斯神话》", 
+                criticism: "狂傲的外壳下有时潜藏着剧烈的精神内耗，频繁的对抗姿态可能导致在宁静时刻反而感到某种虚无的恐慌。", 
+                connection: "你的人生是一场反向的突围，在看透了规则的虚伪后，你选择成为规则之外的主宰。" 
+            }
         };
 
         const POETS = {
-            SAGE: { name: "陶渊明", sub: "南山下的归隐者", color: "#898b2c", movement: "SAGE", stats: [40, 80, 90, 100, 70], quote: "采菊东篱下，悠然见南山。", keywords: ["隐逸精神", "物我两忘", "本心守护"], identity: "你拒绝在功名的枷锁里枯萎，选择在平凡的耕作中寻找<span class='keyword-note' title='在平凡生活中发现神性与真理的能力'>神性</span>。", longDesc: "你是中国文学史上第一位真正活在自己节奏里的诗人。你不逃避生活，你只是重塑了它。", books: ["《陶渊明集》", "《瓦尔登湖》"], antidote: "守住内心的那一亩三分地" },
-            HERO: { name: "杜甫", sub: "大地的最后底片", color: "#2a9d8f", movement: "HERO", stats: [60, 85, 75, 40, 100], quote: "安得广厦千万间，大庇天下寒士俱欢颜。", keywords: ["忧患意识", "诗史见证", "道义担当"], identity: "你选择把时代的疼痛刻进<span class='keyword-note' title='将社会苦难内化为个人生命体验的深刻同理心'>骨骼</span>。你的叹息承载着文明的重量。", longDesc: "你是最伟大的现实主义者。你用文字丈量大地的伤痕，用悲悯缝合时代的裂缝。", books: ["《杜工部集》", "《活着》"], antidote: "允许自己有片刻的自私" },
-            IDEALIST: { name: "屈原", sub: "香草美人的殉道者", color: "#e76f51", movement: "IDEALIST", stats: [95, 65, 98, 70, 92], quote: "亦余心之所善兮，虽九死其犹未悔。", keywords: ["理想殉道", "极致洁净", "悲剧审美"], identity: "你在浑浊的世界里守护一份极致的<span class='keyword-note' title='不仅是道德上的无瑕，更是对审美和理想的绝对忠诚'>洁净</span>。理想不在，宁愿消亡。", longDesc: "你是浪漫主义的源头。你的一生都在朝向那个不存在的远方进行华丽的奔赴。", books: ["《楚辞》", "《月亮与六便士》"], antidote: "接纳这个不完美的世界" },
-            WANDERER: { name: "李清照", sub: "细腻的愁绪者", color: "#6d597a", movement: "WANDERER", stats: [40, 90, 98, 50, 75], quote: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", keywords: ["感官剥蚀", "私人史诗", "骨气婉约"], identity: "你在极细微的感官里捕捉命运的<span class='keyword-note' title='在微观事物中领悟宏观命运起落的敏锐直觉'>苍凉</span>，将个人的破碎化为极致的美。", longDesc: "你是细节的大师。你用最平易的语言，勾勒出最惊心动魄的生命悲剧。", books: ["《漱玉词》", "《不安之书》"], antidote: "把目光投向更辽阔的山河" },
-            REBEL: { name: "苏轼", sub: "万古一东坡", color: "#e9c46a", movement: "REBEL", stats: [80, 85, 80, 95, 98], quote: "一蓑烟雨任平生。", keywords: ["高级达观", "主体重建", "笑对荒诞"], identity: "在极度的幻灭之后，你选择了一种更高级的、近乎<span class='keyword-note' title='超越悲剧性之上的清醒觉醒，一种基于通透之上的强悍生命力'>荒诞</span>的达观。", longDesc: "你是最通透的叛逆者。你不在规则内反抗，你在规则外发现欢愉。", books: ["《东坡乐府》", "《西绪福斯神话》"], antidote: "再吃一颗岭南的荔枝" }
+            SAGE: { 
+                name: "陶渊明", sub: "南山下的归隐者", color: "#898b2c", movement: "SAGE", stats: [40, 80, 90, 100, 70], quote: "采菊东篱下，悠然见南山。", 
+                keywords: ["隐逸精神", "物我两忘", "本心守护"], 
+                identity: "你拒绝在功名的枷锁里枯萎，选择在平凡的耕作中寻找<span class='keyword-note' title='在平凡生活中发现神性与真理的能力'>神性</span>。", 
+                longDesc: "你是中国文学史上第一位真正活在自己节奏里的诗人。你不逃避生活，你只是重塑了它。在众人都忙于在权力的金字塔上攀爬时，你选择向地心深入，去触碰土地的温热。你的文字不带烟火气，却充满了对生命最原初、最本质的尊重。这种超脱，不是因为软弱，而是因为看透了荣辱背后的虚妄。", 
+                personality: "你的人格呈现出一种“柔性的坚韧”。你不与世界争辩，却通过沉默建立了自己的主权。你极度反感任何形式的媚俗，在社交场合中常保持着一种疏离而礼貌的清醒。",
+                shadow: "你可能面临“精神洁癖”带来的隔离感。当现实世界过于混乱时，你极易陷入彻底的自我封闭，从而失去与时代对话的可能性。",
+                bookRec: [
+                    { title: "《陶渊明集》", desc: "必读的底本，学习如何在被生活围困时，开辟出一块属于灵魂的‘南山’。" },
+                    { title: "《瓦尔登湖》", desc: "亨利·戴维·梭罗的极简主义宣言，是西方的陶渊明，帮你从消费主义的狂欢中突围。" }
+                ],
+                antidote: "守住内心的那一亩三分地" 
+            },
+            HERO: { 
+                name: "杜甫", sub: "大地的最后底片", color: "#2a9d8f", movement: "HERO", stats: [60, 85, 75, 40, 100], quote: "安得广厦千万间，大庇天下寒士俱欢颜。", 
+                keywords: ["忧患意识", "诗史见证", "道义担当"], 
+                identity: "你选择把时代的疼痛刻进<span class='keyword-note' title='将社会苦难内化为个人生命体验的深刻同理心'>骨骼</span>。你的叹息承载着文明的重量。", 
+                longDesc: "你是最伟大的现实主义者。你用文字丈量大地的伤痕，用悲悯缝合时代的裂缝。在那个破碎的盛唐余晖里，你是一个永恒的行走者，你的每一个字都是带血的真相。你拒绝华丽的虚饰，选择直面最底层的苦难。这种对真实的极端忠诚，使你的文学超越了审美的范畴，上升为一种人类尊严的丰碑。", 
+                personality: "你拥有极高的同理心和道义感。你天生带有一种责任感，总是不自觉地想为他人遮风挡雨。你的人格底色是沉郁的，但这种沉郁里蕴含着惊人的道德爆发力。",
+                shadow: "“英雄的重负”是你潜在的阴影。你太容易因为他人的苦难而感到自责，过度的背负可能让你丧失了自救的轻盈感，陷入慢性的忧郁。",
+                bookRec: [
+                    { title: "《杜工部集》", desc: "感受汉语文字所能承载的最大情感重量与时代见证力。" },
+                    { title: "《活着》", desc: "余华的经典之作，理解在中国这片土地上，‘忍受’与‘背负’所蕴含的生命韧性。" }
+                ],
+                antidote: "允许自己有片刻的自私" 
+            },
+            IDEALIST: { 
+                name: "屈原", sub: "香草美人的殉道者", color: "#e76f51", movement: "IDEALIST", stats: [95, 65, 98, 70, 92], quote: "亦余心之所善兮，虽九死其犹未悔。", 
+                keywords: ["理想殉道", "极致洁净", "悲剧审美"], 
+                identity: "你在浑浊的世界里守护一份极致的<span class='keyword-note' title='不仅是道德上的无瑕，更是对审美和理想的绝对忠诚'>洁净</span>。理想不在，宁愿消亡。", 
+                longDesc: "你是浪漫主义的源头。你的一生都在朝向那个不存在的远方进行华丽的奔赴。在庸常的政治博弈中，你选择用绝望的姿态守护灵魂的香气。你发明的“香草美人”意象，是中国文学史上第一个也是最深刻的精神图腾。你的离去不是因为失败，而是因为你拒绝与平庸达成任何形式的共谋。你用一种极端的毁灭，完成了对美与真理的永恒加冕。", 
+                personality: "你是一个纯粹的理想主义者，眼中不揉沙子。你对生命质量的要求极高，对精神世界的构建近乎偏执。你拥有极强的创造力和跳跃性的思维，总能从最细微的事物中发现宏大的隐喻。",
+                shadow: "脆弱的“玻璃心”是你的潜台词。你对外部环境的反馈极其敏感，这使你很容易在遭受挫折或误解时陷入极度的幻灭感，产生毁灭性的念头。",
+                bookRec: [
+                    { title: "《楚辞》", desc: "中国文学中最瑰丽的幻想与最深切的忠贞，是所有理想主义者的圣经。" },
+                    { title: "《月亮与六便士》", desc: "理解为了追求灵魂深处的‘月亮’，而放弃所有世俗‘六便士’的决绝逻辑。" }
+                ],
+                antidote: "接纳这个不完美的世界" 
+            },
+            WANDERER: { 
+                name: "李清照", sub: "细腻的愁绪者", color: "#6d597a", movement: "WANDERER", stats: [40, 90, 98, 50, 75], quote: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", 
+                keywords: ["感官剥蚀", "私人史诗", "骨气婉约"], 
+                identity: "你在极细微的感官里捕捉命运的<span class='keyword-note' title='在微观事物中领悟宏观命运起落的敏锐直觉'>苍凉</span>，将个人的破碎化为极致的美。", 
+                longDesc: "你是细节的大师。你用最平易的语言，勾勒出最惊心动魄的生命悲剧。你的视角永远是细微的——残花、晚酒、孤雁。但你通过这些极小量的感官波动，映射出了整个时代的坍塌与流转。你从不刻意追求宏大叙事，因为你知道，最深刻的悲剧往往隐藏在那些没说出口的叹息中。这种基于私人情感的深度开掘，使你的词作具备了超越性别的灵魂穿透力。", 
+                personality: "你是一个细腻到极致的思想家，拥有令人惊叹的洞察力。你习惯于在孤独中寻找力量，享受高质量的独处。你极其聪明，且在温婉的外表下隐藏着一股极其刚硬的骨气。",
+                shadow: "你可能深陷“往事焦虑”。你太容易沉溺于过去的细节中无法自拔，这种对记忆的反复剥蚀，可能让你在面对充满未知的未来时显得行动力不足。",
+                bookRec: [
+                    { title: "《漱玉词》", desc: "看一个女性灵魂如何在破碎的感官中，拼凑出生命最真实、最凄美的形状。" },
+                    { title: "《不安之书》", desc: "费尔南多·佩索阿的作品，与李清照跨越时空的共鸣，关于孤独、感官与自我的深度剖析。" }
+                ],
+                antidote: "把目光投向更辽阔的山河" 
+            },
+            REBEL: { 
+                name: "苏轼", sub: "万古一东坡", color: "#e9c46a", movement: "REBEL", stats: [80, 85, 80, 95, 98], quote: "一蓑烟雨任平生。", 
+                keywords: ["高级达观", "主体重建", "笑对荒诞"], 
+                identity: "在极度的幻灭之后，你选择了一种更高级的、近乎<span class='keyword-note' title='超越悲剧性之上的清醒觉醒，一种基于通透之上的强悍生命力'>荒诞</span>的达观。", 
+                longDesc: "你是最通透的叛逆者。你不在规则内反抗，你在规则外发现欢愉。你的人生是一场接一场的流放，但你却在流放的废墟上，开凿出了无数清澈的源泉。你用美食、书法、诗歌去填补现实的匮乏，用一种近乎佛性的幽默感去拆解命运的重压。你是中国历史上第一个真正完成了人格‘软着陆’的文人。你告诉世人，即便满身泥泞，灵魂依然可以保持金黄色的飞翔姿态。", 
+                personality: "你拥有极强的生命韧性和幽默感。你从不钻牛角尖，面对死局总能以奇特的角度找到突围之路。你是一个全才型的社交核心，能在各种极端环境中迅速找到自处的平衡点。",
+                shadow: "“过度乐观”有时会成为你掩饰深层伤痛的防御机制。在不断的豪放表达背后，可能隐藏着对自我价值的间歇性怀疑，以及对无力感的回避。",
+                bookRec: [
+                    { title: "《东坡乐府》", desc: "学习如何将一生的磨难化作杯中的酒与纸上的云，重塑自己的生命底色。" },
+                    { title: "《西绪福斯神话》", desc: "加缪的经典之作，理解为什么‘看清了荒诞依然推石上山’才是最高级的英雄主义。" }
+                ],
+                antidote: "再吃一颗岭南的荔枝" 
+            }
         };
 
         const QUESTIONS = [
@@ -119,7 +214,7 @@
             { text: "谈及「故乡」，你的意识坐标会落在哪片领域？", options: [{ text: "身心安处即故乡，哪怕此生无定所，处处皆为灵台", type: "SAGE" }, { text: "是那片忍辱负重的土地，爱得越深，痛得就越真实", type: "HERO" }, { text: "在远方，是灵魂不断奔赴、永恒寻找的那个圣地", type: "IDEALIST" }, { text: "在旧书信的折痕里，在雨巷深处散不去的丁香花香", type: "WANDERER" }, { text: "故乡是自己重塑的意志，我就是我唯一的精神家园", type: "REBEL" }] },
             { text: "你眼中的「时间」，呈现出哪种流动轨迹？", options: [{ text: "每一个静默的空白瞬间，都是通往永恒的秘密入口", type: "SAGE" }, { text: "是被历史遗忘的那些底层呐喊，是等待被审判的证词", type: "HERO" }, { text: "是康桥远方的点点火光，指引着从未熄灭的理想", type: "IDEALIST" }, { text: "是雨巷里的丁香触感，转瞬即逝却留香终身的印记", type: "WANDERER" }, { text: "是深渊中反击规训的英雄时刻，是打破枷锁的爆裂点", type: "REBEL" }] },
             { text: "真正的「勇敢」，在你看来更倾向于哪种精神表达？", options: [{ text: "勇于放弃那些不属于自我的累赘标签，彻底回归本真", type: "SAGE" }, { text: "勇于在大众失声的年代，说出那些残酷且带血的真相", type: "HERO" }, { text: "勇于为了一场注定失败的理想，而选择奔赴无尽深渊", type: "IDEALIST" }, { text: "勇于面对自己内心最深处的软弱，与私密情感的剥蚀", type: "WANDERER" }, { text: "勇于在命运废墟上开怀大笑，彻底否定一切旧规则", type: "REBEL" }] },
-            { text: "撞见包裹着装饰的「虚假真相」，你潜意识的选择是？", options: [{ text: "研究它背后的逻辑漏洞，在冷静的解构中将其消解", type: "SAGE" }, { text: "记录下它的每一个罪证，为未来的正义留存一份底片", type: "HERO" }, { text: "既然真相已死，我就去亲手编织一个更美的梦境", type: "IDEALIST" }, { text: "隐入迷雾深处，拒绝参与这场共谋，在孤独里守清白", type: "WANDERER" }, { text: "当场撕开它的伪善假面，哪怕粉身碎骨也要让其尴尬", type: "REBEL" }] },
+            { text: "撞见包裹着装饰的「虚假真相」，你潜意识的选择是？", options: [{ text: "研究它背后的逻辑漏洞，在冷静的解构中将其消解", type: "SAGE" }, { text: "记录下它的每一个罪证，为未来的正义留存一份底片", type: "HERO" }, { text: "既然真相已死，我就去亲手编织一个更完美的艺术梦境", type: "IDEALIST" }, { text: "隐入迷雾深处，拒绝参与这场共谋，在孤独里守清白", type: "WANDERER" }, { text: "当场撕开它的伪善假面，哪怕粉身碎骨也要让其尴尬", type: "REBEL" }] },
             { text: "思考「生命之重」，你认为哪件事最不可或缺？", options: [{ text: "寻找到内心的绝对自在，达成一种宁静的观照状态", type: "SAGE" }, { text: "对得起天地良心，无愧于那些正在受难的无名生命", type: "HERO" }, { text: "即使结局注定幻灭，也要向着光最炽热的地方飞舞", type: "IDEALIST" }, { text: "能够自由感知并细腻表达那些最幽微、最私密的颤动", type: "WANDERER" }, { text: "夺回生命主动权，做自己的上帝，坚决拒绝被定义", type: "REBEL" }] },
             { text: "哪种「天气」，最能映射你当下灵魂的质感？", options: [{ text: "终年不散的空灵轻雾，让一切都带点禅意的不确定", type: "SAGE" }, { text: "滋润万物却也带着微凉的春雨，承载着时代的体温", type: "HERO" }, { text: "北国最纯净的白雪，掩盖所有肮脏，洁白到透明神圣", type: "IDEALIST" }, { text: "黄昏时分那一抹带刺的残阳，凄美得让人产生倾诉欲", type: "WANDERER" }, { text: "彻底击碎沉闷气压的一场狂暴雷雨，那是意志在咆哮", type: "REBEL" }] },
             { text: "理想中的「艺术品」，应当散发出哪种精神气象？", options: [{ text: "留白极多的山水画，气韵生动，不着一字却尽显神采", type: "SAGE" }, { text: "厚重的人间实录，每一页都带着受难者的体温与呐喊", type: "HERO" }, { text: "纯粹到极致的抒情诗，只为纯粹的理想和至美存在", type: "IDEALIST" }, { text: "一枚精巧的牙雕，在方寸空间里刻画尽了感官的细腻", type: "WANDERER" }, { text: "布满刻痕的青铜断剑，在残破中显露不屈的英雄气象", type: "REBEL" }] },
@@ -131,11 +226,11 @@
 
         const MentorCard = ({ poet }) => (
             <div className="w-full bg-white border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.04)] p-8 md:p-12 relative overflow-hidden mb-12">
-                <div className="absolute top-0 right-0 opacity-[0.03] text-[120px] font-black pointer-events-none vertical-text select-none">{poet.name}</div>
+                <div className="absolute top-0 right-0 opacity-[0.03] text-[150px] font-black pointer-events-none vertical-text select-none leading-none">{poet.name}</div>
                 <div className="relative z-10 flex flex-col items-center">
                     <div className="flex items-center gap-6 mb-8">
                         <div className="w-16 h-[1.5px] bg-black/10"></div>
-                        <span className="text-[10px] tracking-[0.4em] uppercase font-bold opacity-30">Spiritual Mentor</span>
+                        <span className="text-[10px] tracking-[0.4em] uppercase font-bold opacity-30">Your Spiritual Anchor</span>
                         <div className="w-16 h-[1.5px] bg-black/10"></div>
                     </div>
                     <h2 className="text-6xl md:text-8xl font-black tracking-tighter mb-4" style={{ color: poet.color }}>{poet.name}</h2>
@@ -145,10 +240,10 @@
                             <span key={k} className="px-3 py-1 border border-black/10 text-[9px] font-bold tracking-widest uppercase opacity-60">#{k}</span>
                         ))}
                     </div>
-                    <blockquote className="text-xl md:text-2xl font-black italic text-center leading-relaxed px-4 max-w-lg mb-8">
+                    <blockquote className="text-2xl md:text-3xl font-black italic text-center leading-relaxed px-4 max-w-lg mb-8">
                         “{poet.quote}”
                     </blockquote>
-                    <div className="seal-red w-10 h-10 text-[8px] p-0.5 border-2 mt-4">灵魂<br/>向导</div>
+                    <div className="seal-red w-12 h-12 text-[9px] p-0.5 border-2 mt-4">灵魂<br/>向导</div>
                 </div>
             </div>
         );
@@ -168,33 +263,28 @@
         );
 
         const KnowledgeModule = ({ movement }) => {
-            const [open, setOpen] = useState(false);
             const info = MOVEMENTS_INFO[movement];
             return (
-                <div className="w-full border border-black/5 bg-white overflow-hidden transition-all mt-12">
-                    <button onClick={() => setOpen(!open)} className="w-full p-6 flex justify-between items-center group">
-                        <div className="flex items-center gap-4">
-                            <div className="w-2 h-2 rounded-full" style={{ backgroundColor: 'var(--cinnabar)' }}></div>
-                            <span className="text-[11px] font-black tracking-[0.5em] uppercase">档案室 / 流派深度解析</span>
+                <div className="w-full border border-black/5 bg-white overflow-hidden transition-all mt-12 p-8 md:p-12 space-y-10 shadow-sm">
+                    <div className="flex items-center gap-4">
+                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--cinnabar)' }}></div>
+                        <h3 className="text-xl font-black tracking-[0.3em] uppercase">档案室 / 流派深度解析</h3>
+                    </div>
+                    <div className="h-px bg-black/5 w-full"></div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-xs leading-loose text-justify">
+                        <div className="space-y-10">
+                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">所属流派</h5><p className="text-lg font-bold">{info.title}</p></div>
+                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">核心主张</h5><p className="opacity-70 text-sm leading-relaxed">{info.core}</p></div>
+                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">学术流派批判</h5><p className="italic opacity-50 text-sm leading-relaxed">{info.criticism}</p></div>
                         </div>
-                        <span className="text-xl font-light opacity-20 group-hover:opacity-100">{open ? '−' : '+'}</span>
-                    </button>
-                    {open && (
-                        <div className="px-8 pb-10 space-y-8 animate-fade">
-                            <div className="h-px bg-black/5 w-full"></div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-10 text-xs leading-loose">
-                                <div className="space-y-6">
-                                    <div><h5 className="font-black text-[9px] text-cinnabar uppercase tracking-widest mb-2">所属流派</h5><p className="text-sm font-bold">{info.title}</p></div>
-                                    <div><h5 className="font-black text-[9px] text-cinnabar uppercase tracking-widest mb-2">核心主张</h5><p className="opacity-70">{info.core}</p></div>
-                                    <div><h5 className="font-black text-[9px] text-cinnabar uppercase tracking-widest mb-2">流派批判</h5><p className="italic opacity-50">{info.criticism}</p></div>
-                                </div>
-                                <div className="space-y-6">
-                                    <div><h5 className="font-black text-[9px] text-cinnabar uppercase tracking-widest mb-2">代表人物</h5><p className="opacity-70">{info.people}</p><p className="text-[10px] opacity-40 mt-1">{info.books}</p></div>
-                                    <div className="p-5 bg-bg-paper border-l-2 border-cinnabar"><h5 className="font-black text-[9px] text-cinnabar uppercase tracking-widest mb-2">倾向关联</h5><p className="font-medium">{info.connection}</p></div>
-                                </div>
+                        <div className="space-y-10">
+                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">代表人物及其著作</h5><p className="opacity-70 text-sm font-bold">{info.people}</p><p className="text-xs opacity-50 mt-2 font-light italic">{info.books}</p></div>
+                            <div className="p-8 bg-bg-paper border border-black/5">
+                                <h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-4">与你的倾向关联</h5>
+                                <p className="font-medium text-sm leading-relaxed">{info.connection}</p>
                             </div>
                         </div>
-                    )}
+                    </div>
                 </div>
             );
         };
@@ -241,9 +331,9 @@
             const saveReport = async () => {
                 setIsSaving(true);
                 try {
-                    const canvas = await window.html2canvas(captureRef.current, { scale: 2.5, backgroundColor: '#f9f8f5', useCORS: true });
+                    const canvas = await window.html2canvas(captureRef.current, { scale: 2, backgroundColor: '#f9f8f5', useCORS: true });
                     const link = document.createElement('a');
-                    link.download = `POET_SOUL_${result.name}.png`;
+                    link.download = `POET_SOUL_REPORT_${result.name}.png`;
                     link.href = canvas.toDataURL('image/png');
                     link.click();
                 } catch (e) { console.error(e); }
@@ -282,7 +372,7 @@
                             <div className="text-center mt-8 space-y-12">
                                 <div className="space-y-4">
                                     <h1 className="text-3xl font-light tracking-[1em] pl-[1em]">中国诗人</h1>
-                                    <p className="text-[10px] tracking-[0.6em] opacity-30 uppercase">Natural Resonance Test</p>
+                                    <p className="text-[10px] tracking-[0.6em] opacity-30 uppercase">The Poetic Archetype Test</p>
                                 </div>
                                 <button onClick={() => setStep('quiz')} className="group flex flex-col items-center space-y-4">
                                     <span className="text-xs tracking-[0.8em] font-bold opacity-60 group-hover:opacity-100 transition-opacity">开启漫游</span>
@@ -319,51 +409,59 @@
                     )}
 
                     {step === 'result' && result && (
-                        <div className="z-20 w-full max-w-3xl py-12 animate-fade overflow-y-auto max-h-screen custom-scroll pb-32">
-                            <div ref={captureRef} className="bg-bg-paper p-8 md:p-16 space-y-12 relative border border-black/5 shadow-2xl">
+                        <div className="z-20 w-full max-w-4xl py-12 animate-fade overflow-y-auto max-h-screen custom-scroll pb-32">
+                            <div ref={captureRef} className="bg-bg-paper p-8 md:p-16 space-y-16 relative border border-black/5 shadow-2xl">
                                 
                                 <MentorCard poet={result} />
 
-                                <div className="space-y-12">
-                                    <div className="flex items-center gap-4">
-                                        <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">灵魂本色 / Identity</h4>
-                                        <div className="h-px bg-black/10 flex-1"></div>
-                                    </div>
-                                    <div className="space-y-10">
-                                        <p className="text-3xl md:text-4xl font-black leading-snug text-justify tracking-tighter" dangerouslySetInnerHTML={{ __html: result.identity }}></p>
-                                        <p className="text-sm leading-loose opacity-60 text-justify border-l-2 pl-10 italic" style={{ borderColor: result.color }}>{result.longDesc}</p>
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-[1.3fr_1fr] gap-12 py-12 border-y border-black/5">
+                                <div className="grid grid-cols-1 md:grid-cols-[1fr_1.2fr] gap-16">
                                     <div className="space-y-12">
-                                        <h4 className="text-[9px] font-black tracking-[0.5em] uppercase opacity-40">倾向光谱 / Spectrum</h4>
-                                        <SpectrumBar label="存在维度" left="灵性" right="现实" value={result.stats[0]} color={result.color} />
-                                        <SpectrumBar label="处世姿态" left="出世" right="入世" value={result.stats[3]} color={result.color} />
-                                        <SpectrumBar label="生命张力" left="秩序" right="意志" value={result.stats[4]} color={result.color} />
-                                    </div>
-                                    <div className="h-64 flex items-center justify-center mix-blend-multiply"><canvas ref={radarRef}></canvas></div>
-                                </div>
-
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-                                    <div className="space-y-6">
-                                        <h4 className="text-[9px] font-black tracking-[0.5em] uppercase opacity-40">推荐研读 / Reading</h4>
-                                        <div className="grid gap-3">
-                                            {result.books.map(b => (
-                                                <div key={b} className="p-4 bg-white border border-black/5 flex items-center justify-between group hover:border-cinnabar transition-colors cursor-pointer">
-                                                    <span className="text-xs font-bold leading-none">{b}</span>
-                                                    <span className="text-[10px] opacity-20 tracking-widest font-mono">REC</span>
-                                                </div>
-                                            ))}
+                                        <div className="space-y-10">
+                                            <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">精神内核 / Core Philosophy</h4>
+                                            <p className="text-3xl md:text-4xl font-black leading-snug text-justify tracking-tighter" dangerouslySetInnerHTML={{ __html: result.identity }}></p>
+                                            <p className="text-sm leading-loose opacity-70 text-justify border-l-2 pl-8 italic" style={{ borderColor: result.color }}>{result.longDesc}</p>
+                                        </div>
+                                        <div className="space-y-10">
+                                            <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">人格图鉴 / Personality</h4>
+                                            <p className="text-sm leading-relaxed opacity-80 text-justify">{result.personality}</p>
                                         </div>
                                     </div>
-                                    <div className="p-10 border-2 border-cinnabar/20 text-center bg-white/40 flex flex-col justify-center items-center">
-                                        <span className="text-[9px] font-black text-cinnabar tracking-[0.5em] uppercase mb-4">灵魂解药</span>
-                                        <p className="text-3xl font-black tracking-widest italic" style={{ color: result.color }}>“{result.antidote}”</p>
+                                    
+                                    <div className="space-y-12">
+                                        <div className="h-64 flex items-center justify-center mix-blend-multiply border-b border-black/5 pb-12"><canvas ref={radarRef}></canvas></div>
+                                        <div className="space-y-10">
+                                            <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">倾向光谱 / Spectrum Analysis</h4>
+                                            <SpectrumBar label="存在维度" left="灵性" right="现实" value={result.stats[0]} color={result.color} />
+                                            <SpectrumBar label="处世姿态" left="出世" right="入世" value={result.stats[3]} color={result.color} />
+                                            <SpectrumBar label="生命张力" left="秩序" right="意志" value={result.stats[4]} color={result.color} />
+                                        </div>
+                                        <div className="space-y-8 pt-4">
+                                            <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">灵魂阴影 / The Shadow</h4>
+                                            <p className="text-xs leading-relaxed opacity-60 italic bg-black/5 p-6 border-l-2" style={{ borderColor: result.color }}>{result.shadow}</p>
+                                        </div>
                                     </div>
                                 </div>
 
                                 <KnowledgeModule movement={result.movement} />
+
+                                <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-12 pt-12">
+                                    <div className="space-y-8">
+                                        <h4 className="text-[9px] font-black tracking-[0.5em] uppercase opacity-40">推荐研读 / Reading List</h4>
+                                        <div className="grid gap-6">
+                                            {result.bookRec.map(b => (
+                                                <div key={b.title} className="p-6 bg-white border border-black/5 group hover:border-cinnabar transition-all shadow-sm">
+                                                    <h5 className="text-base font-bold mb-3">《{b.title}》</h5>
+                                                    <p className="text-xs opacity-50 leading-relaxed">{b.desc}</p>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                    <div className="p-12 border-2 border-cinnabar/20 text-center bg-white/40 flex flex-col justify-center items-center shadow-inner">
+                                        <span className="text-[10px] font-black text-cinnabar tracking-[0.8em] uppercase mb-6">灵魂解药</span>
+                                        <p className="text-4xl font-black tracking-widest italic" style={{ color: result.color }}>“{result.antidote}”</p>
+                                        <p className="text-[9px] opacity-30 mt-6 tracking-widest uppercase">The Antidote of Your Soul</p>
+                                    </div>
+                                </div>
 
                                 <footer className="pt-16 flex justify-between items-end opacity-20 text-[8px] font-black tracking-widest uppercase">
                                     <span>Arché Spirit Lab 2026</span>
