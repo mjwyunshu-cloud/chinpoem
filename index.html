@@ -51,9 +51,8 @@
         .animate-fade { animation: fadeIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        .seal-red {
-            border: 1.5px solid var(--cinnabar);
-            color: var(--cinnabar);
+        .seal {
+            border: 1.5px solid currentColor;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -63,10 +62,9 @@
         }
 
         .keyword-note {
-            border-bottom: 1px dashed var(--cinnabar);
+            border-bottom: 1px dashed currentColor;
             cursor: pointer;
             position: relative;
-            color: var(--cinnabar);
         }
 
         ::-webkit-scrollbar { width: 0; }
@@ -136,7 +134,7 @@
                 antidote: "守住内心的那一亩三分地" 
             },
             HERO: { 
-                name: "杜甫", sub: "大地的最后底片", color: "#2a9d8f", movement: "HERO", stats: [60, 85, 75, 40, 100], quote: "安得广厦千万间，大庇天下寒士俱欢颜。", 
+                name: "杜甫", sub: "大地的最后底片", color: "#5e8a84", movement: "HERO", stats: [60, 85, 75, 40, 100], quote: "安得广厦千万间，大庇天下寒士俱欢颜。", 
                 keywords: ["忧患意识", "诗史见证", "道义担当"], 
                 identity: "你选择把时代的疼痛刻进<span class='keyword-note' title='将社会苦难内化为个人生命体验的深刻同理心'>骨骼</span>。你的叹息承载着文明的重量。", 
                 longDesc: "你是最伟大的现实主义者。你用文字丈量大地的伤痕，用悲悯缝合时代的裂缝。在那个破碎的盛唐余晖里，你是一个永恒的行走者，你的每一个字都是带血的真相。你拒绝华丽的虚饰，选择直面最底层的苦难。这种对真实的极端忠诚，使你的文学超越了审美的范畴，上升为一种人类尊严的丰碑。", 
@@ -165,7 +163,7 @@
                 name: "李清照", sub: "细腻的愁绪者", color: "#6d597a", movement: "WANDERER", stats: [40, 90, 98, 50, 75], quote: "寻寻觅觅，冷冷清清，凄凄惨惨戚戚。", 
                 keywords: ["感官剥蚀", "私人史诗", "骨气婉约"], 
                 identity: "你在极细微的感官里捕捉命运的<span class='keyword-note' title='在微观事物中领悟宏观命运起落的敏锐直觉'>苍凉</span>，将个人的破碎化为极致的美。", 
-                longDesc: "你是细节的大师。你用最平易的语言，勾勒出最惊心动魄的生命悲剧。你的视角永远是细微的——残花、晚酒、孤雁。但你通过这些极小量的感官波动，映射出了整个时代的坍塌与流转。你从不刻意追求宏大叙事，因为你知道，最深刻的悲剧往往隐藏在那些没说出口的叹息中。这种基于私人情感的深度开掘，使你的词作具备了超越性别的灵魂穿透力。", 
+                longDesc: "你是细节的大师。你用最平易的语言，勾勒出最惊心动魄的生命悲剧。你的视角永远是细微的——残花、晚酒、孤雁。但你通过这些极小量的感官波动，映射出了整个时代的坍塌与流转。你从不刻意追求宏大叙事，因为你知道，最深刻的悲剧往往隐藏在那些没说出口的叹息中。这种基于私人情感的深度开掘，使你的词作具备了超越性性的灵魂穿透力。", 
                 personality: "你是一个细腻到极致的思想家，拥有令人惊叹的洞察力。你习惯于在孤独中寻找力量，享受高质量的独处。你极其聪明，且在温婉的外表下隐藏着一股极其刚硬的骨气。",
                 shadow: "你可能深陷“往事焦虑”。你太容易沉溺于过去的细节中无法自拔，这种对记忆的反复剥蚀，可能让你在面对充满未知的未来时显得行动力不足。",
                 bookRec: [
@@ -214,7 +212,7 @@
             { text: "谈及「故乡」，你的意识坐标会落在哪片领域？", options: [{ text: "身心安处即故乡，哪怕此生无定所，处处皆为灵台", type: "SAGE" }, { text: "是那片忍辱负重的土地，爱得越深，痛得就越真实", type: "HERO" }, { text: "在远方，是灵魂不断奔赴、永恒寻找的那个圣地", type: "IDEALIST" }, { text: "在旧书信的折痕里，在雨巷深处散不去的丁香花香", type: "WANDERER" }, { text: "故乡是自己重塑的意志，我就是我唯一的精神家园", type: "REBEL" }] },
             { text: "你眼中的「时间」，呈现出哪种流动轨迹？", options: [{ text: "每一个静默的空白瞬间，都是通往永恒的秘密入口", type: "SAGE" }, { text: "是被历史遗忘的那些底层呐喊，是等待被审判的证词", type: "HERO" }, { text: "是康桥远方的点点火光，指引着从未熄灭的理想", type: "IDEALIST" }, { text: "是雨巷里的丁香触感，转瞬即逝却留香终身的印记", type: "WANDERER" }, { text: "是深渊中反击规训的英雄时刻，是打破枷锁的爆裂点", type: "REBEL" }] },
             { text: "真正的「勇敢」，在你看来更倾向于哪种精神表达？", options: [{ text: "勇于放弃那些不属于自我的累赘标签，彻底回归本真", type: "SAGE" }, { text: "勇于在大众失声的年代，说出那些残酷且带血的真相", type: "HERO" }, { text: "勇于为了一场注定失败的理想，而选择奔赴无尽深渊", type: "IDEALIST" }, { text: "勇于面对自己内心最深处的软弱，与私密情感的剥蚀", type: "WANDERER" }, { text: "勇于在命运废墟上开怀大笑，彻底否定一切旧规则", type: "REBEL" }] },
-            { text: "撞见包裹着装饰的「虚假真相」，你潜意识的选择是？", options: [{ text: "研究它背后的逻辑漏洞，在冷静的解构中将其消解", type: "SAGE" }, { text: "记录下它的每一个罪证，为未来的正义留存一份底片", type: "HERO" }, { text: "既然真相已死，我就去亲手编织一个更完美的艺术梦境", type: "IDEALIST" }, { text: "隐入迷雾深处，拒绝参与这场共谋，在孤独里守清白", type: "WANDERER" }, { text: "当场撕开它的伪善假面，哪怕粉身碎骨也要让其尴尬", type: "REBEL" }] },
+            { text: "撞见包裹着装饰的「虚假真相」，你潜意识的选择是？", options: [{ text: "研究它背后的逻辑漏洞，在冷静的解构中将其消解", type: "SAGE" }, { text: "记录下它的每一个罪证，为未来的正义留存一份底片", type: "HERO" }, { text: "既然真相已死，我就去亲手编织一个更美的梦境", type: "IDEALIST" }, { text: "隐入迷雾深处，拒绝参与这场共谋，在孤独里守清白", type: "WANDERER" }, { text: "当场撕开它的伪善假面，哪怕粉身碎骨也要让其尴尬", type: "REBEL" }] },
             { text: "思考「生命之重」，你认为哪件事最不可或缺？", options: [{ text: "寻找到内心的绝对自在，达成一种宁静的观照状态", type: "SAGE" }, { text: "对得起天地良心，无愧于那些正在受难的无名生命", type: "HERO" }, { text: "即使结局注定幻灭，也要向着光最炽热的地方飞舞", type: "IDEALIST" }, { text: "能够自由感知并细腻表达那些最幽微、最私密的颤动", type: "WANDERER" }, { text: "夺回生命主动权，做自己的上帝，坚决拒绝被定义", type: "REBEL" }] },
             { text: "哪种「天气」，最能映射你当下灵魂的质感？", options: [{ text: "终年不散的空灵轻雾，让一切都带点禅意的不确定", type: "SAGE" }, { text: "滋润万物却也带着微凉的春雨，承载着时代的体温", type: "HERO" }, { text: "北国最纯净的白雪，掩盖所有肮脏，洁白到透明神圣", type: "IDEALIST" }, { text: "黄昏时分那一抹带刺的残阳，凄美得让人产生倾诉欲", type: "WANDERER" }, { text: "彻底击碎沉闷气压的一场狂暴雷雨，那是意志在咆哮", type: "REBEL" }] },
             { text: "理想中的「艺术品」，应当散发出哪种精神气象？", options: [{ text: "留白极多的山水画，气韵生动，不着一字却尽显神采", type: "SAGE" }, { text: "厚重的人间实录，每一页都带着受难者的体温与呐喊", type: "HERO" }, { text: "纯粹到极致的抒情诗，只为纯粹的理想和至美存在", type: "IDEALIST" }, { text: "一枚精巧的牙雕，在方寸空间里刻画尽了感官的细腻", type: "WANDERER" }, { text: "布满刻痕的青铜断剑，在残破中显露不屈的英雄气象", type: "REBEL" }] },
@@ -226,7 +224,7 @@
 
         const MentorCard = ({ poet }) => (
             <div className="w-full bg-white border border-black/5 shadow-[0_20px_50px_rgba(0,0,0,0.04)] p-8 md:p-12 relative overflow-hidden mb-12">
-                <div className="absolute top-0 right-0 opacity-[0.03] text-[150px] font-black pointer-events-none vertical-text select-none leading-none">{poet.name}</div>
+                <div className="absolute top-0 right-0 opacity-[0.03] text-[150px] font-black pointer-events-none vertical-text select-none leading-none" style={{ color: poet.color }}>{poet.name}</div>
                 <div className="relative z-10 flex flex-col items-center">
                     <div className="flex items-center gap-6 mb-8">
                         <div className="w-16 h-[1.5px] bg-black/10"></div>
@@ -237,13 +235,13 @@
                     <p className="text-xs italic tracking-[0.4em] uppercase opacity-40 mb-10">{poet.sub}</p>
                     <div className="flex flex-wrap justify-center gap-3 mb-12">
                         {poet.keywords.map(k => (
-                            <span key={k} className="px-3 py-1 border border-black/10 text-[9px] font-bold tracking-widest uppercase opacity-60">#{k}</span>
+                            <span key={k} className="px-3 py-1 border border-black/10 text-[9px] font-bold tracking-widest uppercase opacity-60" style={{ borderColor: `${poet.color}33`, color: poet.color }}>#{k}</span>
                         ))}
                     </div>
                     <blockquote className="text-2xl md:text-3xl font-black italic text-center leading-relaxed px-4 max-w-lg mb-8">
                         “{poet.quote}”
                     </blockquote>
-                    <div className="seal-red w-12 h-12 text-[9px] p-0.5 border-2 mt-4">灵魂<br/>向导</div>
+                    <div className="seal w-12 h-12 text-[9px] p-0.5 border-2 mt-4" style={{ borderColor: poet.color, color: poet.color }}>灵魂<br/>向导</div>
                 </div>
             </div>
         );
@@ -262,25 +260,25 @@
             </div>
         );
 
-        const KnowledgeModule = ({ movement }) => {
+        const KnowledgeModule = ({ movement, color }) => {
             const info = MOVEMENTS_INFO[movement];
             return (
                 <div className="w-full border border-black/5 bg-white overflow-hidden transition-all mt-12 p-8 md:p-12 space-y-10 shadow-sm">
                     <div className="flex items-center gap-4">
-                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: 'var(--cinnabar)' }}></div>
+                        <div className="w-3 h-3 rounded-full" style={{ backgroundColor: color }}></div>
                         <h3 className="text-xl font-black tracking-[0.3em] uppercase">档案室 / 流派深度解析</h3>
                     </div>
                     <div className="h-px bg-black/5 w-full"></div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-12 text-xs leading-loose text-justify">
                         <div className="space-y-10">
-                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">所属流派</h5><p className="text-lg font-bold">{info.title}</p></div>
-                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">核心主张</h5><p className="opacity-70 text-sm leading-relaxed">{info.core}</p></div>
-                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">学术流派批判</h5><p className="italic opacity-50 text-sm leading-relaxed">{info.criticism}</p></div>
+                            <div><h5 className="font-black text-[10px] uppercase tracking-widest mb-3 border-l-2 pl-3" style={{ color: color, borderColor: color }}>所属流派</h5><p className="text-lg font-bold">{info.title}</p></div>
+                            <div><h5 className="font-black text-[10px] uppercase tracking-widest mb-3 border-l-2 pl-3" style={{ color: color, borderColor: color }}>核心主张</h5><p className="opacity-70 text-sm leading-relaxed">{info.core}</p></div>
+                            <div><h5 className="font-black text-[10px] uppercase tracking-widest mb-3 border-l-2 pl-3" style={{ color: color, borderColor: color }}>学术流派批判</h5><p className="italic opacity-50 text-sm leading-relaxed">{info.criticism}</p></div>
                         </div>
                         <div className="space-y-10">
-                            <div><h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-3 border-l-2 border-cinnabar pl-3">代表人物及其著作</h5><p className="opacity-70 text-sm font-bold">{info.people}</p><p className="text-xs opacity-50 mt-2 font-light italic">{info.books}</p></div>
+                            <div><h5 className="font-black text-[10px] uppercase tracking-widest mb-3 border-l-2 pl-3" style={{ color: color, borderColor: color }}>代表人物及其著作</h5><p className="opacity-70 text-sm font-bold">{info.people}</p><p className="text-xs opacity-50 mt-2 font-light italic">{info.books}</p></div>
                             <div className="p-8 bg-bg-paper border border-black/5">
-                                <h5 className="font-black text-[10px] text-cinnabar uppercase tracking-widest mb-4">与你的倾向关联</h5>
+                                <h5 className="font-black text-[10px] uppercase tracking-widest mb-4" style={{ color: color }}>与你的倾向关联</h5>
                                 <p className="font-medium text-sm leading-relaxed">{info.connection}</p>
                             </div>
                         </div>
@@ -300,6 +298,7 @@
             const [refId] = useState(() => Math.random().toString(36).substr(2, 6).toUpperCase());
             const radarRef = useRef(null);
             const captureRef = useRef(null);
+            const chartInstance = useRef(null);
 
             const handleAnswer = (type) => {
                 const nextScores = { ...scores, [type]: scores[type] + 1 };
@@ -316,8 +315,9 @@
 
             useEffect(() => {
                 if (step === 'result' && result && radarRef.current) {
+                    if (chartInstance.current) chartInstance.current.destroy();
                     const ctx = radarRef.current.getContext('2d');
-                    new window.Chart(ctx, {
+                    chartInstance.current = new window.Chart(ctx, {
                         type: 'radar',
                         data: {
                             labels: ['灵性', '逻辑', '审美', '自由', '意志'],
@@ -331,7 +331,7 @@
             const saveReport = async () => {
                 setIsSaving(true);
                 try {
-                    const canvas = await window.html2canvas(captureRef.current, { scale: 2, backgroundColor: '#f9f8f5', useCORS: true });
+                    const canvas = await window.html2canvas(captureRef.current, { scale: 2.5, backgroundColor: '#f9f8f5', useCORS: true });
                     const link = document.createElement('a');
                     link.download = `POET_SOUL_REPORT_${result.name}.png`;
                     link.href = canvas.toDataURL('image/png');
@@ -346,7 +346,7 @@
                     {step === 'welcome' && (
                         <div className="z-10 animate-fade flex flex-col items-center w-full max-w-2xl relative">
                             <div className="absolute top-[-100px] right-0 flex flex-col items-end opacity-40">
-                                <div className="seal-red w-6 h-6 text-[10px]">人</div>
+                                <div className="seal w-6 h-6 text-[10px]" style={{ borderColor: 'var(--cinnabar)', color: 'var(--cinnabar)' }}>人</div>
                                 <p className="text-[9px] tracking-[0.4em] uppercase mt-2">Echo of Soul</p>
                             </div>
                             
@@ -387,7 +387,7 @@
                             <div className="flex justify-between items-center mb-16 border-b border-black/5 pb-8">
                                 <button onClick={() => setStep('welcome')} className="text-[9px] opacity-20 uppercase tracking-widest">Return</button>
                                 <div className="flex items-center gap-4">
-                                    <div className="seal-red w-5 h-5 text-[8px]">卷</div>
+                                    <div className="seal w-5 h-5 text-[8px]" style={{ borderColor: 'var(--cinnabar)', color: 'var(--cinnabar)' }}>卷</div>
                                     <span className="text-[10px] tracking-[0.5em] opacity-30 uppercase">Manuscript / {currentQ + 1}</span>
                                 </div>
                                 <div className="w-12 h-[1px] bg-black/5 relative overflow-hidden"><div className="h-full bg-cinnabar transition-all" style={{width: `${((currentQ+1)/30)*100}%`}}></div></div>
@@ -397,9 +397,12 @@
                                 <div className="space-y-4">
                                     {QUESTIONS[currentQ].options.map((opt, i) => (
                                         <button key={i} onClick={() => handleAnswer(opt.type)}
-                                            className="w-full p-6 text-sm text-left border border-black/5 bg-white/40 hover:border-cinnabar hover:bg-white transition-all group flex items-center gap-6 shadow-sm"
+                                            className="w-full p-6 text-sm text-left border border-black/5 bg-white/40 hover:bg-white transition-all group flex items-center gap-6 shadow-sm"
+                                            style={{ '--hover-color': 'var(--cinnabar)' }}
+                                            onMouseEnter={(e) => e.currentTarget.style.borderColor = 'var(--cinnabar)'}
+                                            onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(0,0,0,0.05)'}
                                         >
-                                            <span className="text-[10px] font-mono opacity-20 group-hover:text-cinnabar">0{i+1}</span>
+                                            <span className="text-[10px] font-mono opacity-20 group-hover:opacity-100" style={{ color: 'var(--cinnabar)' }}>0{i+1}</span>
                                             <span className="flex-1 leading-relaxed font-medium">{opt.text}</span>
                                         </button>
                                     ))}
@@ -418,7 +421,7 @@
                                     <div className="space-y-12">
                                         <div className="space-y-10">
                                             <h4 className="text-[10px] font-black tracking-[0.5em] uppercase opacity-30 whitespace-nowrap">精神内核 / Core Philosophy</h4>
-                                            <p className="text-3xl md:text-4xl font-black leading-snug text-justify tracking-tighter" dangerouslySetInnerHTML={{ __html: result.identity }}></p>
+                                            <p className="text-3xl md:text-4xl font-black leading-snug text-justify tracking-tighter" style={{ '--accent': result.color }} dangerouslySetInnerHTML={{ __html: result.identity.replace(/keyword-note/g, `keyword-note style="color: ${result.color}; border-color: ${result.color}"`) }}></p>
                                             <p className="text-sm leading-loose opacity-70 text-justify border-l-2 pl-8 italic" style={{ borderColor: result.color }}>{result.longDesc}</p>
                                         </div>
                                         <div className="space-y-10">
@@ -442,24 +445,28 @@
                                     </div>
                                 </div>
 
-                                <KnowledgeModule movement={result.movement} />
+                                <KnowledgeModule movement={result.movement} color={result.color} />
 
                                 <div className="grid grid-cols-1 md:grid-cols-[1.5fr_1fr] gap-12 pt-12">
                                     <div className="space-y-8">
                                         <h4 className="text-[9px] font-black tracking-[0.5em] uppercase opacity-40">推荐研读 / Reading List</h4>
                                         <div className="grid gap-6">
                                             {result.bookRec.map(b => (
-                                                <div key={b.title} className="p-6 bg-white border border-black/5 group hover:border-cinnabar transition-all shadow-sm">
+                                                <div key={b.title} className="p-6 bg-white border border-black/5 group transition-all shadow-sm"
+                                                     onMouseEnter={(e) => e.currentTarget.style.borderColor = result.color}
+                                                     onMouseLeave={(e) => e.currentTarget.style.borderColor = 'rgba(0,0,0,0.05)'}>
                                                     <h5 className="text-base font-bold mb-3">《{b.title}》</h5>
                                                     <p className="text-xs opacity-50 leading-relaxed">{b.desc}</p>
                                                 </div>
                                             ))}
                                         </div>
                                     </div>
-                                    <div className="p-12 border-2 border-cinnabar/20 text-center bg-white/40 flex flex-col justify-center items-center shadow-inner">
-                                        <span className="text-[10px] font-black text-cinnabar tracking-[0.8em] uppercase mb-6">灵魂解药</span>
-                                        <p className="text-4xl font-black tracking-widest italic" style={{ color: result.color }}>“{result.antidote}”</p>
-                                        <p className="text-[9px] opacity-30 mt-6 tracking-widest uppercase">The Antidote of Your Soul</p>
+                                    
+                                    {/* 灵魂解药模块 - 动态配色 */}
+                                    <div className="p-12 border border-black/5 text-center bg-white flex flex-col justify-center items-center shadow-sm relative min-h-[300px]">
+                                        <span className="text-[11px] font-bold text-black/80 tracking-[0.8em] uppercase mb-10">灵 魂 解 药</span>
+                                        <p className="text-4xl font-black tracking-widest italic leading-tight" style={{ color: result.color }}>“{result.antidote}”</p>
+                                        <p className="text-[9px] text-black/20 mt-10 tracking-[0.2em] uppercase font-sans">The Antidote of Your Soul</p>
                                     </div>
                                 </div>
 
@@ -470,7 +477,7 @@
                             </div>
 
                             <div className="mt-12 space-y-4 px-4">
-                                <button onClick={saveReport} disabled={isSaving} className="w-full py-6 bg-ink-black text-white text-xs tracking-[1em] font-black uppercase hover:bg-cinnabar transition-all shadow-2xl">
+                                <button onClick={saveReport} disabled={isSaving} className="w-full py-6 bg-ink-black text-white text-xs tracking-[1em] font-black uppercase transition-all shadow-2xl" style={{ backgroundColor: result.color }}>
                                     {isSaving ? "正在拓印..." : "拓印灵魂手稿"}
                                 </button>
                                 <button onClick={() => window.location.reload()} className="w-full py-5 border-2 border-black/10 text-[9px] tracking-[0.5em] font-black uppercase hover:bg-black hover:text-white transition-all">
